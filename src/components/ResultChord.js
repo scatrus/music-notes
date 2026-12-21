@@ -8,41 +8,41 @@ const resultChords = (props) => {
   const octave = 3;
   const N = result.id;
 
-  const bT = <Button idNote={N} octave={octave} Note={props.Tonica} />;
+  const bT = <Button instrument={props.instrument} idNote={N} octave={octave} Note={props.Tonica} />;
   const b3M = (
-    <Button idNote={N + 4} octave={octave} Note={Notes[N + 4].note} />
+    <Button instrument={props.instrument} idNote={N + 4} octave={octave} Note={Notes[N + 4].note} />
   );
 
   const nb3m = Notes[N + 4].note + "b";
   var r = nb3m.replace("#b", "");
-  const b3m = <Button idNote={N + 3} octave={octave} Note={r} />;
+  const b3m = <Button instrument={props.instrument} idNote={N + 3} octave={octave} Note={r} />;
 
   const nb5b = Notes[N + 7].note + "b";
   var r = nb5b.replace("#b", "");
-  const b5b = <Button idNote={N + 6} octave={octave} Note={r} />;
+  const b5b = <Button instrument={props.instrument} idNote={N + 6} octave={octave} Note={r} />;
 
   const b5J = (
-    <Button idNote={N + 7} octave={octave} Note={Notes[N + 7].note} />
+    <Button instrument={props.instrument} idNote={N + 7} octave={octave} Note={Notes[N + 7].note} />
   );
 
   const nb5M = Notes[N + 7].note + "#";
   var r = nb5M.replace("##", "");
-  const b5M = <Button idNote={N + 8} octave={octave} Note={r} />;
+  const b5M = <Button instrument={props.instrument} idNote={N + 8} octave={octave} Note={r} />;
 
   const b7M = (
-    <Button idNote={N + 11} octave={octave} Note={Notes[N + 11].note} />
+    <Button instrument={props.instrument} idNote={N + 11} octave={octave} Note={Notes[N + 11].note} />
   );
 
   const b9 = (
-    <Button idNote={N + 2} octave={octave + 1} Note={Notes[N + 2].note} />
+    <Button instrument={props.instrument} idNote={N + 2} octave={octave + 1} Note={Notes[N + 2].note} />
   );
 
   const nb7m = Notes[N + 11].note + "b";
   r = nb7m.replace("#b", "");
-  const b7m = <Button idNote={N + 10} octave={octave} Note={r} />;
+  const b7m = <Button instrument={props.instrument} idNote={N + 10} octave={octave} Note={r} />;
 
   const b7bb = (
-    <Button idNote={N + 9} octave={octave} Note={Notes[N + 9].note} />
+    <Button instrument={props.instrument} idNote={N + 9} octave={octave} Note={Notes[N + 9].note} />
   );
 
   return (

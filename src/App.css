@@ -435,3 +435,146 @@ h3 {
     transition: none;
   }
 }
+
+/* Seletor de timbre (ESCALAS/ACORDES) */
+.instrument-selector {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.8rem;
+  margin: 0.4rem auto 1.2rem;
+}
+
+.instrument-selector-label {
+  font-weight: 700;
+  font-size: 1.8rem;
+}
+
+.instrument-selector button {
+  padding: 0.9rem 2rem;
+  font-size: 1.8rem;
+  background: var(--color-surface);
+  color: var(--color-button);
+  opacity: 0.55;
+}
+
+.instrument-selector button:hover {
+  opacity: 0.85;
+}
+
+.instrument-selector button.active {
+  background: var(--color-button);
+  color: var(--color-button-text);
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--color-scale), 0 4px 10px rgba(0, 0, 0, 0.25);
+}
+
+.sound-error {
+  max-width: 560px;
+  margin: 1.2rem auto 0;
+  padding: 1rem 1.4rem;
+  border-radius: 1rem;
+  background: #fdecea;
+  color: #8c1d18;
+  text-align: center;
+  font-size: 1.6rem;
+}
+
+/* Diagrama do acorde */
+.chord-diagram {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.8rem;
+  margin-top: 2rem;
+  padding: 1.6rem 1.2rem 2rem;
+  background: var(--color-surface);
+  border-radius: 2rem;
+}
+
+.chord-diagram .section-title {
+  margin: 0;
+}
+
+.chord-diagram-instrument {
+  color: #666;
+  font-size: 0.65em;
+  font-weight: 500;
+}
+
+.chord-diagram-svg {
+  width: min(280px, 90%);
+  height: auto;
+}
+
+.chord-diagram-keyboard {
+  width: min(620px, 100%);
+}
+
+.chord-diagram-caption {
+  font-size: 1.6rem;
+  color: #444;
+  text-align: center;
+}
+
+.chord-diagram-empty {
+  font-size: 1.7rem;
+  text-align: center;
+  max-width: 480px;
+}
+
+.chord-play {
+  padding: 1rem 2.4rem;
+  font-size: 1.9rem;
+  background: var(--color-chord);
+  color: #fff;
+}
+
+.chord-play:hover {
+  background: var(--color-chord-light);
+}
+
+.diagram-mark {
+  font-size: 19px;
+  font-weight: 700;
+  fill: #302f2f;
+}
+
+.diagram-fret-label {
+  font-size: 17px;
+  font-weight: 700;
+  fill: #302f2f;
+}
+
+.diagram-finger {
+  font-size: 14px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.diagram-string-name {
+  font-size: 16px;
+  font-weight: 700;
+  fill: #555;
+}
+
+.diagram-key-note {
+  font-size: 15px;
+  font-weight: 700;
+  fill: #fff;
+}
+
+.diagram-key-degree {
+  font-size: 12px;
+  font-weight: 700;
+  fill: rgba(255, 255, 255, 0.9);
+}
+
+.diagram-key-note-black {
+  font-size: 12px;
+}
+
+.diagram-key-degree-black {
+  font-size: 10px;
+}

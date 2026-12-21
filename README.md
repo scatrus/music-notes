@@ -13,6 +13,8 @@
 - 🎸 Notas de referência das cordas do violão (afinações E e D)
 - 🎼 Visualização gráfica de notas em escalas musicais
 - 🎹 Botões interativos com som (clique com o mouse)
+- 🎚️ **Seletor de timbre** nas abas Escalas e Acordes: violão (nylon) ou teclado (piano), com a escolha salva no navegador — o afinador continua só violão
+- 🖐️ **Diagrama do acorde** conforme o instrumento: no violão, digitação no braço (cordas, casas, pestana, dedos quando conhecidos) garantida exata por testes nas 132 combinações de tônica × qualidade — só notas do acorde, todas presentes; no teclado, as teclas do acorde destacadas em posição fundamental. Botão "Tocar acorde" para conferir pelo ouvido
 - 🔁 Seleção de modos e tonalidades (maior, menor, pentatônica, etc.)
 - 🧠 Ferramentas para estudo e prática musical
 - 📱 Interface responsiva e acessível via navegador

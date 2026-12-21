@@ -13,37 +13,8 @@
       rel="stylesheet"
     />
 
-    <script src="https://surikov.github.io/webaudiofont/npm/dist/WebAudioFontPlayer.js"></script>
-    <script src="https://surikov.github.io/webaudiofontdata/sound/0250_Acoustic_Guitar_sf2_file.js"></script>
-    <script src="https://surikov.github.io/webaudiofontdata/sound/0010_SBLive_sf2.js"></script>
-    <script src="https://surikov.github.io/webaudiofontdata/sound/0240_FluidR3_GM_sf2_file.js"></script>
-
-    <script>
-      var AudioContextFunc = window.AudioContext || window.webkitAudioContext;
-      var audioContext = new AudioContextFunc();
-      var player = new WebAudioFontPlayer();
-      player.loader.decodeAfterLoading(
-        audioContext,
-        "_tone_0240_FluidR3_GM_sf2_file"
-      );
-
-      function playKey(idnote, octave) {
-        pitch = idnote + octave * 12;
-        player.queueWaveTable(
-          audioContext,
-          audioContext.destination,
-          _tone_0240_FluidR3_GM_sf2_file,
-          1,
-          pitch,
-          1000
-        );
-        return false;
-      }
-
-      function stop() {
-        player.cancelQueue(audioContext);
-      }
-    </script>
+    <!-- Os sons (WebAudioFont: violão de nylon e piano) são carregados
+         sob demanda por src/utils/sound.js, no primeiro toque. -->
 
     <title>Music Notes</title>
   </head>

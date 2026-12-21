@@ -1,15 +1,17 @@
 :root {
-  --color-bg:#adadad;
-  --color-scale:#ff6f01;
-  --color-scale-light:#ffa866;
-  --color-chord:#0191ff;
-  --color-chord-light:#89ccff;
-  --color-button:#302f2f;
-  --color-button-light:#555555;
-  --color-button-text:#f1efef;
+  --color-bg: #d6d6d6;
+  --color-surface: #ffffff;
+  --color-scale: #ff6f01;
+  --color-scale-light: #ffa866;
+  --color-chord: #0191ff;
+  --color-chord-light: #89ccff;
+  --color-button: #302f2f;
+  --color-button-light: #555555;
+  --color-button-text: #f1efef;
+  --color-text: #222222;
+  --color-in-tune: #1a9e4b;
 
-
-  font-size: 46%;
+  font-size: 62.5%;
 }
 
 * {
@@ -18,78 +20,105 @@
   box-sizing: border-box;
 }
 
-html, body, #root {
-  height: 100vh;
+html,
+body,
+#root {
+  min-height: 100%;
 }
 
 body {
   background: var(--color-bg);
+  color: var(--color-text);
 }
 
-#root {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-body, input, button, textarea {
-  font: 500 1.6rem Roboto;
+body,
+input,
+button,
+textarea {
+  font: 500 1.6rem Roboto, Arial, sans-serif;
 }
 
 .App {
-  max-width: 700px;
-  width: 100vw;
-  height: 100vh;
-  display: block;
-  justify-content: center;
-  align-items: center;
-  color: var();
+  width: min(700px, 100%);
+  min-height: 100vh;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 1.6rem 1.2rem 2.4rem;
   background: var(--color-bg);
-}
-
-@media(min-width: 700px) {
-  :root {
-    font-size: 65%;
-  }
 }
 
 button {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 3.2rem 0;
-  font: 700 2.0rem Roboto;
+  font: inherit;
+  font-weight: 700;
   text-decoration: none;
   cursor: pointer;
-  outline: none;
+  border: 0;
+  border-radius: 1rem;
+  transition: background-color 0.2s, color 0.2s, box-shadow 0.2s,
+    transform 0.1s;
 }
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:focus-visible {
+  outline: 3px solid var(--color-button);
+  outline-offset: 2px;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid rgba(0, 0, 0, 0.18);
+  margin: 1.6rem 0;
+}
+
+.section-title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 0.8rem;
+}
+
+.app-footer {
+  text-align: center;
+  font-size: 1.4rem;
+  color: var(--color-button-light);
+}
+
+/* ---------- Abas principais ---------- */
 
 .option {
   display: flex;
-  justify-content: space-evenly;
-  align-items: center;
+  gap: 0.8rem;
 }
 
 .option button {
-  padding: 0 1.6rem;
-  width: 20rem;
+  flex: 1 1 0;
+  min-width: 0;
   height: 5.6rem;
-  border: 0;
-  border-radius: 1rem;
-  font: 700 2rem Roboto;
-  transition: 0.2s;
-
+  padding: 0 0.4rem;
+  font-size: clamp(1.4rem, 4.5vw, 2rem);
+  color: #ffffff;
+  opacity: 0.72;
 }
 
-
-.option .chord{
-  background: var(--color-chord);
-  color: white;
+.option .tuner-tab {
+  background: var(--color-button);
 }
 
-.option .scale{
+.option .scale {
   background: var(--color-scale);
-  color: white;
+}
+
+.option .chord {
+  background: var(--color-chord);
+}
+
+.option .tuner-tab:hover {
+  background: var(--color-button-light);
 }
 
 .option .scale:hover {
@@ -100,155 +129,146 @@ button {
   background: var(--color-chord-light);
 }
 
+/* Aba selecionada: opacidade total, anel e sombra para destacar. */
+.option button.active {
+  opacity: 1;
+  box-shadow: inset 0 0 0 3px rgba(255, 255, 255, 0.85),
+    0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+/* ---------- Notas (tons) ---------- */
+
 .tones {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-evenly;
-  align-items: center;
-  border-radius: 2rem;
-  margin: 1rem auto 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(7.2rem, 1fr));
+  gap: 0.8rem;
 }
 
 .tones button {
-  padding: 0 1.6rem;
-  width: 12rem;
-  border: 0;
+  width: 100%;
   height: 5.6rem;
-  border-radius: 1rem;
-  font: 700 rem Roboto;
-  transition: 0.2s;
-  margin: 0 auto 3rem;
+  font-size: 1.8rem;
   background: var(--color-button);
-  color: white;
+  color: #ffffff;
 }
 
 .tones button:hover {
   background: var(--color-button-light);
-  color: white;
 }
 
-.scale, .chord, .tuner{
+/* ---------- Botões de escala / acorde / afinação ---------- */
+
+.scale,
+.chord,
+.tuner {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
-  align-items: center;
-  margin: 1rem auto;
+  justify-content: center;
+  gap: 0.8rem;
 }
 
-.scale button{
+.scale button,
+.chord button,
+.tuner button {
+  min-height: 5.6rem;
+  padding: 0.8rem 1.6rem;
+  font-size: 1.8rem;
+  background: var(--color-surface);
+}
 
-  padding: 0 1.6rem;
-  border: 0;
-  height: 5.6rem;
-  border-radius: 1rem;
-  font: 700 2rem Roboto;
-  transition: 0.2s;
-  margin: 0 auto 1rem;
+.scale button {
   color: var(--color-scale);
-  background: white;
-  }
+}
 
-  .scale button:hover{
-    background-color: var(--color-scale);
-    color: white;
-  }
-
-  .tuner button{
-
-    padding: 0 1.6rem;
-    border: 0;
-    height: 5.6rem;
-    border-radius: 1rem;
-    font: 700 2rem Roboto;
-    transition: 0.2s;
-    margin: 0 auto 1rem;
-    color: var(--color-button);
-    background: white;
-    }
-
-    .tuner button:hover{
-      background-color: var(--color-button);
-      color: white;
-    }
+.scale button:hover {
+  background: var(--color-scale);
+  color: #ffffff;
+}
 
 .chord button {
-  padding: 0 1.6rem;
-  border: 0;
-  height: 5.6rem;
-  border-radius: 1rem;
-  font: 700 2rem Roboto;
-  transition: 0.2s;
-  margin: 0.5rem auto ;
-  background: white;
   color: var(--color-chord);
 }
 
 .chord button:hover {
   background: var(--color-chord);
-  color: white;
+  color: #ffffff;
 }
+
+.tuner button {
+  color: var(--color-button);
+}
+
+.tuner button:hover,
+.tuner button.active {
+  background: var(--color-button);
+  color: #ffffff;
+}
+
+/* ---------- Nota selecionada ---------- */
 
 .selected {
   display: flex;
   justify-content: center;
   align-items: center;
-  background: var(--color-button-text);
-  border-radius: 2rem;
   width: max-content;
-  padding: 2rem;
-  border: 0;
-  height: max-content;
+  max-width: 100%;
+  margin: 1.6rem auto;
+  padding: 1.6rem 2.4rem;
+  background: var(--color-button-text);
   border-radius: 1rem;
-  font: bolder 6rem Roboto;
-  transition: 0.2s;
-  margin: 1rem auto;
+  font-size: clamp(3.2rem, 10vw, 6rem);
+  font-weight: 700;
+  text-align: center;
+  transition: background-color 0.2s, color 0.2s;
 }
 
 .selected:hover {
-  color: #ffa866;
+  color: var(--color-scale-light);
   background: #3b4677;
   cursor: pointer;
-
 }
+
+/* ---------- Resultados (escalas, acordes, cordas) ---------- */
 
 .result {
   display: flex;
-  justify-content: space-evenly;
-  align-items: center;
+  justify-content: center;
 }
 
 .resultNotes {
   display: flex;
   flex-wrap: wrap;
-  justify-content: space-evenly;
+  justify-content: center;
+  gap: 0.8rem;
+}
+
+.resultNotes > div {
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  gap: 0.4rem;
 }
 
-.resultNotes button {
-  padding: 0 1.6rem;
-  width: 5rem;
-  border: 0;
-  height: 5rem;
+.resultNotes button,
+.resultVoices button {
+  width: 5.6rem;
+  height: 5.6rem;
+  padding: 0;
   border-radius: 50%;
-  font: 700 rem Roboto;
-  transition: 0.2s;
-  margin: 1rem 0.5rem 0rem;
-
+  font-size: 1.6rem;
   background: var(--color-button-text);
+  color: var(--color-text);
 }
 
-.resultNotes button:hover {
+.resultNotes button:hover,
+.resultVoices button:hover {
   background: var(--color-button-light);
   color: var(--color-button-text);
-  margin-top: 0;
 }
 
-
-
-h3, span {
-  display: flex;
-  justify-content: space-evenly;
-
+h3 {
+  font-size: 1.5rem;
+  text-align: center;
 }
 
 .resultVoices {
@@ -256,39 +276,162 @@ h3, span {
   align-items: center;
 }
 
-.resultVoices button {
-  padding: 0 1.6rem;
-  width: 5rem;
-  border: 0;
-  height: 5rem;
-  border-radius: 50%;
-  font: 700 rem Roboto;
-  transition: 0.2s;
-  margin: 0;
-
-  background: var(--color-button-text);
-}
-
-.resultVoices button:hover {
-  background: var(--color-button-light);
-  color: var(--color-button-text);
-}
-
 .resultVoices .subB {
-  padding: 0 1.6rem;
   width: 2rem;
-  border: 0;
   height: 2rem;
+  padding: 0;
   border-radius: 50%;
-  font: 700 rem Roboto;
-  transition: 0.2s;
-  margin: 0 auto;
-
+  font-size: 1.2rem;
   background: var(--color-button-text);
 }
 
-.voz{
+.voz {
   width: 100px;
   text-align-last: center;
-  font-weight: bolder;
+  font-weight: 700;
+}
+
+/* ---------- Afinador por microfone ---------- */
+
+.online-tuner {
+  background: var(--color-surface);
+  border-radius: 1.6rem;
+  padding: 2rem 1.6rem;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.18);
+  text-align: center;
+}
+
+.online-tuner h2 {
+  font-size: 2.2rem;
+  margin-bottom: 1.2rem;
+}
+
+.online-tuner-display {
+  border-radius: 1.2rem;
+  padding: 1.6rem 1rem;
+  background: #f4f4f4;
+  transition: background-color 0.2s, box-shadow 0.2s;
+}
+
+.online-tuner-display.in-tune {
+  background: #e2f6e9;
+  box-shadow: inset 0 0 0 3px var(--color-in-tune);
+}
+
+.online-tuner-note {
+  font-size: clamp(5.6rem, 18vw, 8.8rem);
+  font-weight: 700;
+  line-height: 1.05;
+}
+
+.online-tuner-display.in-tune .online-tuner-note {
+  color: var(--color-in-tune);
+}
+
+.online-tuner-octave {
+  font-size: 0.42em;
+  vertical-align: baseline;
+  color: var(--color-button-light);
+}
+
+.online-tuner-frequency {
+  font-size: 1.7rem;
+  color: var(--color-button-light);
+  margin-bottom: 1.6rem;
+  min-height: 2.2rem;
+}
+
+.online-tuner-meter {
+  position: relative;
+  height: 1.4rem;
+  margin: 0 0.4rem;
+  border-radius: 0.7rem;
+  background: linear-gradient(
+    to right,
+    #e53935 0%,
+    #fb8c00 30%,
+    var(--color-in-tune) 45%,
+    var(--color-in-tune) 55%,
+    #fb8c00 70%,
+    #e53935 100%
+  );
+}
+
+.online-tuner-meter-center {
+  position: absolute;
+  left: 50%;
+  top: -0.4rem;
+  width: 2px;
+  height: 2.2rem;
+  background: var(--color-button);
+  transform: translateX(-50%);
+}
+
+.online-tuner-needle {
+  position: absolute;
+  top: -0.7rem;
+  width: 0.5rem;
+  height: 2.8rem;
+  border-radius: 0.25rem;
+  background: var(--color-button);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.45);
+  transform: translateX(-50%);
+  transition: left 0.08s linear;
+}
+
+.online-tuner-meter-labels {
+  display: flex;
+  justify-content: space-between;
+  margin: 0.8rem 0.4rem 0;
+  font-size: 1.3rem;
+  color: var(--color-button-light);
+}
+
+.online-tuner-hint {
+  margin-top: 1.2rem;
+  font-size: 1.7rem;
+  font-weight: 700;
+  min-height: 2.2rem;
+}
+
+.online-tuner-display.in-tune .online-tuner-hint {
+  color: var(--color-in-tune);
+}
+
+.online-tuner-error {
+  margin-top: 1.2rem;
+  font-size: 1.5rem;
+  color: #b71c1c;
+}
+
+.online-tuner-toggle {
+  width: 100%;
+  min-height: 5.6rem;
+  margin-top: 1.6rem;
+  padding: 0 1.6rem;
+  font-size: 2rem;
+  background: var(--color-button);
+  color: #ffffff;
+}
+
+.online-tuner-toggle:hover:not(:disabled) {
+  background: var(--color-button-light);
+}
+
+.online-tuner-toggle[aria-pressed="true"] {
+  background: #b71c1c;
+}
+
+.online-tuner-toggle:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  button,
+  .online-tuner-needle,
+  .online-tuner-display,
+  .selected {
+    transition: none;
+  }
 }

@@ -9,7 +9,7 @@ import Scale from "./components/Scale";
 import ResultChord from "./components/ResultChord";
 import ResultScale from "./components/ResultScale";
 import ResultTuner from "./components/ResultTuner";
-// import OnlineTuner from "./components/OnlineTuner";
+import OnlineTuner from "./components/OnlineTuner";
 
 function App() {
   const [note, setNote] = useState("C");
@@ -17,63 +17,56 @@ function App() {
   const [scale, setScale] = useState("JÔNICO");
   const [chord, setChord] = useState("M");
   const [tuner, setTuner] = useState("E");
-  const [option, setOption] = useState("");
-  // const [MIDI, setMIDI] = useState("");
+  const [option, setOption] = useState("AFINADOR");
 
   var sub = Note.slice(0, 12);
+
+  const tabClass = (name, base) =>
+    option === name ? `${base} active` : base;
 
   return (
     <div className="App">
       <header>
-        {/* <div>
-          <select
-            defaultValue="_tone_0250_Acoustic_Guitar_sf2_file"
-            name="MIDI"
-            id="setMIDI"
-            onChange={(e) => setMIDI(e.target.value) + console.log(MIDI)}
-          >
-            <option value="_tone_0250_Acoustic_Guitar_sf2_file">Violão</option>
-            <option value="_tone_0010_SBLive_sf2_file">Piano</option>
-          </select>
-        </div> */}
-        <div className="option">
+        <nav className="option" aria-label="Ferramentas">
           <button
-            className="tuner"
-            value="tuner"
+            type="button"
+            className={tabClass("AFINADOR", "tuner-tab")}
+            aria-pressed={option === "AFINADOR"}
             onClick={() => setOption("AFINADOR")}
-            autoFocus
           >
             AFINADOR
           </button>
           <button
-            className="scale"
-            value="escalas"
-            onClick={() =>
-              setOption("ESCALAS") &
-              setNote("C") &
-              setScale("JÔNICO") &
-              setSelectedNote("C JÔNICO")
-            }
+            type="button"
+            className={tabClass("ESCALAS", "scale")}
+            aria-pressed={option === "ESCALAS"}
+            onClick={() => {
+              setOption("ESCALAS");
+              setNote("C");
+              setScale("JÔNICO");
+              setSelectedNote("C JÔNICO");
+            }}
           >
             ESCALAS
           </button>
           <button
-            className="chord"
-            value="acordes"
-            onClick={() =>
-              setOption("ACORDES") &
-              setNote("C") &
-              setChord("M") &
-              setSelectedNote("C")
-            }
+            type="button"
+            className={tabClass("ACORDES", "chord")}
+            aria-pressed={option === "ACORDES"}
+            onClick={() => {
+              setOption("ACORDES");
+              setNote("C");
+              setChord("M");
+              setSelectedNote("C");
+            }}
           >
             ACORDES
           </button>
-        </div>
+        </nav>
       </header>
       <hr />
 
-      {option === "ESCALAS" ? (
+      {option === "ESCALAS" && (
         <>
           <div className="tones">
             {sub.map((v) => (
@@ -100,11 +93,9 @@ function App() {
           <Selected note={selectedNote} Tonica={note} Scale={scale} />
           <ResultScale Tonica={note} Scale={scale} />
         </>
-      ) : (
-        <></>
       )}
 
-      {option === "ACORDES" ? (
+      {option === "ACORDES" && (
         <>
           <div className="tones">
             {sub.map((v) => (
@@ -129,27 +120,20 @@ function App() {
           <Selected Tonica={note} note={selectedNote} chord={chord} />
           <ResultChord Tonica={note} chord={chord} />
         </>
-      ) : (
-        <></>
       )}
 
-      {option === "AFINADOR" ? (
+      {option === "AFINADOR" && (
         <>
-          <Tuner setTuner={setTuner} />
+          <OnlineTuner />
           <hr />
+          <h2 className="section-title">Notas de referência</h2>
+          <Tuner setTuner={setTuner} tuner={tuner} />
           <Selected Tonica={note} note={selectedNote} tuner={tuner} />
           <ResultTuner tuner={tuner} note={sub} />
-          <hr />
-          {/*<OnlineTuner />*/}
         </>
-      ) : (
-        <></>
       )}
       <hr />
-      <br />
-      <center>
-        <footer>Version 2.0</footer>
-      </center>
+      <footer className="app-footer">Version 2.1</footer>
     </div>
   );
 }

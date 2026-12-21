@@ -9,6 +9,8 @@
 
 ## ✨ Funcionalidades
 
+- 🎤 **Afinador por microfone**: detecta a nota tocada em tempo real (frequência em Hz e desvio em cents, com medidor visual de bemol/afinado/sustenido), usando a Web Audio API — o áudio é analisado no próprio navegador, sem gravar nem enviar nada
+- 🎸 Notas de referência das cordas do violão (afinações E e D)
 - 🎼 Visualização gráfica de notas em escalas musicais
 - 🎹 Botões interativos com som (clique com o mouse)
 - 🔁 Seleção de modos e tonalidades (maior, menor, pentatônica, etc.)
@@ -21,23 +23,22 @@
 
 ## 🛠 Tecnologias Utilizadas
 
+- React (Create React App)
 - HTML5 e CSS3
-- JavaScript
+- JavaScript (Web Audio API para o afinador)
 - Deploy: [Netlify](https://www.netlify.com/)
 
 ## 📦 Como Rodar Localmente
 
 ```bash
 # Clone o repositório
-git clone https://github.com/scatrus/musical-notes.git
-cd musical-notes
+git clone https://github.com/scatrus/music-notes.git
+cd music-notes
 
-# Instale as dependências (se houver)
+# Instale as dependências
 npm install
 
 # Rode o projeto
-npm run dev
-# ou
 npm start
 ```
 
@@ -49,3 +50,5 @@ npm start
 
 ![Preview](https://github.com/user-attachments/assets/626e0f0f-fa84-453d-8edf-a4a5fe1bb787)
 
+
+> ⚠️ O afinador por microfone exige um contexto seguro: funciona no site publicado (HTTPS) e em `http://localhost`, mas o navegador bloqueia o microfone em páginas HTTP comuns.
